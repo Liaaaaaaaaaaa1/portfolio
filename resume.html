@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #222;
+    background: #ddd;
+    padding: 20px;
+  }
+
+/*DESIGN BUTTON*/
+  .print-btn {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 10px 24px;
+    font-size: 12pt;
+    color: #fff;
+    background: #1f4e79;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* A4 paper */
+  .a4 {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm;
+    background: #fff;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 3px solid #1f4e79;
+    padding-bottom: 12px;
+  }
+
+  h1 { font-size: 22pt; color: #1f4e79; }
+
+  h2 {
+    font-size: 13pt;
+    color: #1f4e79;
+    border-bottom: 1px solid #999;
+    margin: 16px 0 8px;
+    text-transform: uppercase;
+  }
+
+  ul { padding-left: 20px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 2px 0; vertical-align: top; }
+  td:first-child { width: 35mm; font-weight: bold; }
+
+  /* Passport photo space 35mm x 50mm */
+  .photo {
+    position: relative;
+    flex-shrink: 0;
+    width: 35mm;
+    height: 50mm;
+    border: 1px dashed #666;
+  }
+
+  .photo span {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-size: 9pt;
+    color: #666;
+  }
+
+  .photo img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Skills and Achievements side by side */
+  .two-col { display: flex; gap: 10mm; }
+  .two-col > div { flex: 1; }
+
+  /* Side tabs */
+  body { display: flex; align-items: flex-start; gap: 20px; }
+  main { flex: 1; min-width: 0; }
+
+  .tabs {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 190px;
+    flex-shrink: 0;
+  }
+
+  .tabs button {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11pt;
+    color: #1f4e79;
+    background: #fff;
+    border: 1px solid #1f4e79;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .tabs button.active { color: #fff; background: #1f4e79; }
+
+  [hidden] { display: none !important; }
+
+  /* When only one topic is shown */
+  .a4.single { min-height: 150mm; }
+  .single .two-col { display: block; }
+
+  /* Phone screen: tabs go on top */
+  @media screen and (max-width: 650px) {
+    body { flex-direction: column; align-items: stretch; }
+    .tabs { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; }
+  }
+
+  /* ===== THEME (change colours here) ===== */
+  :root { --main: #5b3f8c; --accent: #c0568f; --soft: #f4effa; }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #f4effa, #fdeef5);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .a4 { border-radius: 14px; box-shadow: 0 10px 30px rgba(91, 63, 140, .15); }
+
+  .header {
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: none;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(120deg, var(--main), var(--accent));
+  }
+  .header h3 { font-size: 15pt; letter-spacing: .5px; margin-bottom: 4px; }
+
+  .photo { overflow: hidden; background: #fff; border: 3px solid #fff; border-radius: 10px; }
+
+  h2 {
+    color: var(--main);
+    font-size: 12pt;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--soft);
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  li::marker { color: var(--accent); }
+  td:first-child { color: var(--main); }
+
+  .tabs {
+    padding: 12px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(91, 63, 140, .15);
+  }
+  .tabs button { color: var(--main); border: none; background: var(--soft); border-radius: 8px; transition: .2s; }
+  .tabs button:hover { transform: translateX(4px); }
+  .tabs button.active, .print-btn { color: #fff; background: linear-gradient(120deg, var(--main), var(--accent)); }
+  .print-btn { border-radius: 25px; }
+
+  .page { animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+
+  @media screen and (max-width: 650px) {
+    .tabs { width: 100%; }
+    .header { flex-direction: column-reverse; text-align: center; overflow-wrap: anywhere; }
+  }
+
+  /* Top header */
+  body { flex-wrap: wrap; }
+  .top {
+    width: 100%;
+    padding: 22px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(120deg, var(--main), var(--accent));
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(91, 63, 140, .15);
+  }
+  .top h1 { color: #fff; font-size: 22pt; letter-spacing: 1px; }
+
+  @media screen and (max-width: 650px) {
+    body { flex-wrap: nowrap; }
+  }
+
+  /* Footer */
+  .bottom {
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    font-size: 10pt;
+    color: #fff;
+    background: linear-gradient(120deg, var(--main), var(--accent));
+    border-radius: 14px;
+  }
+
+  /* Extra info on each tab */
+  .extra { display: none; margin-top: 18px; padding: 14px 18px; background: var(--soft); border-radius: 10px; }
+  .extra h4 { color: var(--main); margin-bottom: 6px; }
+  .single .extra { display: block; }
+
+  /* Print settings */
+  @page { size: A4; margin: 15mm; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { display: block; background: #fff; min-height: 0; }
+    .a4 { border-radius: 0; box-shadow: none; }
+    .page { animation: none; }
+    .extra { display: none !important; }
+    .top, .bottom, .tabs, .print-btn { display: none !important; }
+    /* Print every topic, even if only one tab is open */
+    .page[hidden] { display: block !important; }
+    .single .two-col { display: flex; }
+    .a4 { width: auto; min-height: 0; padding: 0; }
+    body { line-height: 1.4; }
+    h2 { margin: 10px 0 6px; break-after: avoid; }
+    li, tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!--TOP HEADER (shows on every tab)-->
+<header class="top">
+  <h1>My Resume & Portfolio</h1>
+  <p>Nur Aleeya Farisya | Diploma in Information Technology</p>
+</header>
+
+<!--SIDE TABS-->
+<nav class="tabs">
+  <button class="active" data-tab="profile">Profile</button>
+  <button data-tab="about">About Me</button>
+  <button data-tab="personal">Personal Information</button>
+  <button data-tab="education">Education</button>
+  <button data-tab="skills">Skills</button>
+  <button data-tab="achievements">Achievements</button>
+  <button data-tab="portfolio">Portfolio</button>
+  <button data-tab="experience">Experience</button>
+  <button data-tab="languages">Languages</button>
+  <button data-tab="references">References</button>
+  <button data-tab="all">Print Resume</button>
+</nav>
+
+<main>
+<button class="print-btn" onclick="window.print()">Print Resume</button>
+
+<div class="a4">
+
+  <div class="page" data-page="profile">
+<!--HEADER-->
+  <div class="header">
+    <div>
+      <h3>NUR ALEEYA FARISYA BINTI SUGENG RIYADI</h3>
+      <p>DIPLOMA IN INFORMATION TECHNOLOGY</p>
+      <p>Phone: 014-623 2302</p>
+      <p>Email: aleeyafarisya390@gmail.com</p>
+      <p>Address: Kampung Bawang Hilir, 96250, Matu, Sarawak</p>
+    </div>
+
+    <!--GAMBAR PASSPORT -->
+    <div class="photo">
+      <span>Passport<br>Photo</span>
+      <img src="img/1.jpg" alt="" onerror="this.style.display='none'">
+    </div>
+  </div>
+    <div class="extra">
+      <h4>Quick Intro</h4>
+      <ul>
+        <li>I am graduated Diploma of Information Technology student from Politeknik Mukah, Sarawak</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="about">
+<!--ABOUT ME-->
+  <h2>About Me</h2>
+  <p>I am a final-year Diploma in Information Technology student from Politeknik Mukah with a strong interest in Technology Field. I am eager to gain experiences and contribute my skills to the organisation.</p>
+    <div class="extra">
+      <h4>My Goal</h4>
+      <ul>
+        <li>To apply what I learned in my diploma in a real working environment.</li>
+        <li>To keep improving my technical and communication skills.</li>
+        <li>I want to learn new information in IT world.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="personal">
+<!--PERSONAL INFORMATION-->
+  <h2>Personal Information</h2>
+  <table>
+    <tr><td>Date of Birth</td><td>: 8 August 2006</td></tr>
+    <tr><td>Gender</td><td>: Female</td></tr>
+    <tr><td>Nationality</td><td>: Malaysian</td></tr>
+  </table>
+    <!--EXTRA INFO: shows on this tab only, not in full resume-->
+    <div class="extra">
+      <h4>More About Me</h4>
+      <ul>
+        <li>Hometown: Matu, Sarawak</li>
+        <li>Field of interest: Information Technology</li>
+        <li>I have 5 Siblings, and I am the youngest.</li>
+        <li>Religion: Islam</li>
+        <li>Etnicity: Melanau</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="education">
+<!--EDUCATION-->
+  <h2>Education</h2>
+  <ul>
+    <li><b>Diploma in Information Technology</b>, Politeknik Mukah (2024 - Current), CGPA: 3.95</li>
+    <li><b>SPM</b>, SMK Matu (2019-2023)</li>
+  </ul>
+    <div class="extra">
+      <h4>Highlights</h4>
+      <ul>
+        <li>Current CGPA: 3.95</li>
+        <li>Received the Dean's List Award for 4 consecutive semesters.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!--SKILLS & ACHIEVEMENTS-->
+  <div class="two-col">
+    <div class="page" data-page="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML, Python, Packet Tracer</li>
+        <li>Microsoft Word, Excel, PowerPoint</li>
+        <li>Teamwork and communication</li>
+      </ul>
+    <div class="extra">
+      <h4>How I Use These Skills</h4>
+      <ul>
+        <li><b>HTML:</b> building web pages such as this portfolio.</li>
+        <li><b>Python:</b> writing programs to solve problems.</li>
+        <li><b>Packet Tracer:</b> designing and testing network setups.</li>
+        <li><b>EdrawMax:</b> designed and documented comprehensive logical and physical network topology diagrams.</li>
+        <li><b>Microsoft Office:</b> preparing reports, data and presentations.</li>
+      </ul>
+    </div>
+    </div>
+
+    <div class="page" data-page="achievements">
+      <h2>Achievements</h2>
+      <ul>
+        <li><b>Dean's List Award</b> - Awarded for 4 consecutive semesters for academic excellence.</li>
+      </ul>
+    <div class="extra">
+      <h4>What It Means To Me</h4>
+      <ul>
+        <li>It reflects my consistency and commitment to my studies.</li>
+        <li>It motivates me to keep doing my best.</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+
+  <div class="page" data-page="portfolio">
+<!--PORTFOLIO-->
+  <h2>Portfolio / Projects</h2>
+  <ul>
+    <li><b>PocketPi </b>: PocketPi is a low-cost local storage server (NAS) using a Raspberry Pi 4 and OpenMediaVault. It lets you store, manage, and share files over your local network with user permissions, without needing internet, cloud fees, or giving up data privacy. My role is group leader.</li>
+  </ul>
+    <div class="extra">
+      <h4>PocketPi Details</h4>
+      <ul>
+        <li><b>Hardware:</b> Raspberry Pi 4</li>
+        <li><b>Software:</b> OpenMediaVault</li>
+        <li><b>Main features:</b> file storage, file sharing and user permissions</li>
+        <li><b>Benefits:</b> low cost, private, works without internet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="experience">
+<!--EXPERIENCE-->
+  <h2>Experience</h2>
+  <ul>
+    <li><b>Staff Support (November 2026 - April 2026)</b>: ssisted in daily operations, prepared documents and materials, handled basic inquiries, and supported the team to ensure tasks ran smoothly.</li>
+  </ul>
+    <div class="extra">
+      <h4>What I Learned</h4>
+      <ul>
+        <li>Learned how to manage time well and complete tasks on schedule.</li>
+        <li>Improved teamwork and communication skills while working with others.</li>
+        <li>Learned how to handle problems calmly and stay organized during busy hours.</li>
+        <li>Gained hands-on experience and adapted quickly to new tasks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="languages">
+<!--LANGUAGE-->
+  <h2>Languages</h2>
+  <ul>
+    <li>Malay</li>
+    <li>English</li>
+  </ul>
+    <div class="extra">
+      <h4>How I Use Them</h4>
+      <ul>
+        <li><b>Malay:</b> daily communication.</li>
+        <li><b>English:</b> studies and technical materials.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page" data-page="references">
+  <!--REFERENCES-->
+  <h2>References</h2>
+  <p>Ts. Mohd. Faiz Tony, Academic Advisor, +60 13-882 5852</p>
+    <div class="extra">
+      <h4>Note</h4>
+      <ul>
+        <li>Please contact my academic advisor regarding my studies and performance.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!--FOOTER-->
+<footer class="bottom">
+  <p>&copy; 2026 Nur Aleeya Farisya | aleeyafarisya390@gmail.com | 014-623 2302</p>
+</footer>
+
+<script>
+  /*Untuk letak button tab di tepi*/
+  const tabs = document.querySelectorAll('.tabs button');
+
+  /*Untuk display tab yang dipilih*/
+  function showPage(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.querySelectorAll('.page').forEach(p => {
+      /*Untuk hide tab lain lepas button print ditekan*/
+      p.hidden = name !== 'all' && p.dataset.page !== name;
+    });
+    // The print button only appears on the last tab
+    document.querySelector('.print-btn').hidden = name !== 'all';
+    document.querySelector('.a4').classList.toggle('single', name !== 'all');
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => showPage(t.dataset.tab)));
+  showPage('profile');
+</script>
+
+</body>
+</html>
